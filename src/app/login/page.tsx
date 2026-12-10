@@ -18,7 +18,6 @@ import {
   Lock,
   Mail,
   Moon,
-  RotateCcw,
   ShieldCheck,
   Sun,
 } from "lucide-react";
@@ -200,16 +199,6 @@ export default function LoginPage() {
               className="grid h-9 w-9 place-items-center rounded-[10px] border border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30] text-[#1c293a] dark:text-[#e5edf7] hover:bg-[#eef1f5] dark:hover:bg-[#1d2d43] transition cursor-pointer"
             >
               {colorMode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIdentity("classic")}
-              title="Retornar ao formato visual anterior"
-              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30] px-2.5 text-[11px] font-medium text-[#6b7686] dark:text-[#a6b4c8] hover:text-[#1c293a] dark:hover:text-white transition cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Visual anterior</span>
             </button>
           </div>
         </div>

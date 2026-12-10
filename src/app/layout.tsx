@@ -56,9 +56,7 @@ export const metadata: Metadata = {
 const THEME_INIT_SCRIPT = `
 (function(){
   try {
-    var defId = ${JSON.stringify(process.env.NEXT_PUBLIC_DEFAULT_UI_IDENTITY === "classic" ? "classic" : "nx4t")};
-    var id = localStorage.getItem('reguladoc-identity') || defId;
-    if (id !== 'nx4t' && id !== 'classic') id = defId;
+    var id = ${JSON.stringify(process.env.NEXT_PUBLIC_DEFAULT_UI_IDENTITY === "classic" ? "classic" : "nx4t")};
     var theme = localStorage.getItem('reguladoc-theme') || 'light';
     if (theme !== 'dark' && theme !== 'light') theme = 'light';
     var root = document.documentElement;

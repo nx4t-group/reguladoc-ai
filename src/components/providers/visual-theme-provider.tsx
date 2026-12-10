@@ -45,20 +45,17 @@ export function VisualThemeProvider({ children }: { children: React.ReactNode })
   const [sidebarCollapsed, setSidebarCollapsedState] = React.useState<boolean>(false);
 
   React.useEffect(() => {
-    let storedIdentity: VisualIdentity = DEFAULT_IDENTITY;
+    const storedIdentity: VisualIdentity = DEFAULT_IDENTITY;
     let storedTheme: ColorMode = "light";
     let storedCollapsed = false;
 
     try {
-      const id = localStorage.getItem(IDENTITY_KEY);
-      if (id === "nx4t" || id === "classic") {
-        storedIdentity = id;
-      }
       const th = localStorage.getItem(THEME_KEY);
       if (th === "dark" || th === "light") {
         storedTheme = th;
       }
       storedCollapsed = localStorage.getItem(COLLAPSED_KEY) === "true";
+      localStorage.removeItem(IDENTITY_KEY);
     } catch {
       // Ignore storage access errors
     }

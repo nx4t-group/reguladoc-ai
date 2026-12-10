@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { Bell, LogOut, Menu, Moon, RotateCcw, Search, Settings, Sparkles, Sun } from "lucide-react";
+import { Bell, LogOut, Menu, Moon, Search, Settings, Sun } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -66,7 +66,6 @@ export function Topbar({
     colorMode,
     sidebarCollapsed,
     toggleColorMode,
-    toggleIdentity,
     toggleSidebarCollapsed,
   } = useVisualTheme();
   const isNx4t = identity === "nx4t";
@@ -354,22 +353,6 @@ export function Topbar({
               <Link href="/painel/settings">
                 <Settings className="mr-2 h-4 w-4 text-muted-foreground" /> Configurações
               </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={toggleIdentity}
-              className="cursor-pointer rounded-lg px-3 py-2 text-xs"
-            >
-              {isNx4t ? (
-                <>
-                  <RotateCcw className="mr-2 h-4 w-4 text-muted-foreground" />
-                  <span>Voltar ao visual anterior</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-4 w-4 text-[#71ae29]" />
-                  <span>Usar novo visual NX4T</span>
-                </>
-              )}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
