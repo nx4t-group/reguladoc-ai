@@ -7,20 +7,29 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
-  FileCheck2,
-  GitBranch,
-  Lock,
+  Activity,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
+  Check,
+  Eye,
+  EyeOff,
+  FileText,
   Info,
   Loader2,
+  Lock,
+  Mail,
+  Moon,
+  RotateCcw,
+  ShieldCheck,
+  Sun,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Nx4tLogo, RegulaDocWordmark } from "@/components/brand/reguladoc-brand";
+import { useVisualTheme } from "@/components/providers/visual-theme-provider";
 import { waitForSession } from "@/lib/auth-client";
+import { ClassicLoginView } from "./classic-login";
 
 const loginSchema = z.object({
   email: z.string().email("Informe um e-mail válido."),
@@ -36,7 +45,9 @@ const TEST_ACCOUNTS = [
 ];
 
 export default function LoginPage() {
+  const { identity, colorMode, toggleColorMode, setIdentity } = useVisualTheme();
   const [loading, setLoading] = React.useState(false);
+  const [showPassword, setShowPassword] = React.useState(false);
   const [activeAccount, setActiveAccount] = React.useState<string>("analista@demo.com");
 
   const form = useForm<LoginFormValues>({
@@ -68,274 +79,326 @@ export default function LoginPage() {
     form.setValue("password", "demo1234", { shouldDirty: true });
   }
 
+  if (identity === "classic") {
+    return (
+      <ClassicLoginView
+        form={form}
+        loading={loading}
+        activeAccount={activeAccount}
+        testAccounts={TEST_ACCOUNTS}
+        onSubmit={onSubmit}
+        onFillCredentials={fillCredentials}
+        onSwitchToNx4t={() => setIdentity("nx4t")}
+      />
+    );
+  }
+
   return (
-    <main className="min-h-screen flex flex-col lg:flex-row relative overflow-hidden bg-brand-cream selection:bg-brand-green selection:text-white font-sans text-slate-800 antialiased">
-      {/* ── LEFT HERO SECTION (BRAND STORYTELLING) ── */}
-      <section className="lg:w-7/12 relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 xl:p-20 bg-soft-gradient border-b lg:border-b-0 lg:border-r border-slate-200/80 overflow-hidden">
-        {/* Background Decorative Graphic Elements */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-green-50/70 rounded-full blur-2xl pointer-events-none -z-10" />
+    <section
+      aria-label="Acesso ao RegulaDoc AI"
+      className="min-h-[100svh] grid grid-cols-1 lg:grid-cols-[1.04fr_1fr] bg-[#f1f4f8] dark:bg-[#0b1220] lg:p-5 text-[#1c293a] dark:text-[#e5edf7] antialiased transition-colors"
+    >
+      {/* ── PAINEL EDITORIAL ESQUERDO (NX4T NAVY) ── */}
+      <aside className="nx4t-login-story hidden lg:flex flex-col justify-between rounded-[24px] px-10 xl:px-16 py-10 text-white min-h-[calc(100svh-40px)]">
+        <RegulaDocWordmark onDark />
 
-        {/* Top Header / Brand */}
-        <div className="flex items-center space-x-3 z-10">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-2xl font-extrabold tracking-tight text-brand-navy">RegulaDoc</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-brand-navy text-emerald-400">AI</span>
-            </div>
-            <p className="text-xs text-slate-500 font-medium tracking-wide mt-0.5">Validação Regulatória &amp; Governança</p>
+        <div className="my-auto max-w-[520px] py-12">
+          <div className="mb-6 flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#c9d5e4]">
+            <span className="h-[2px] w-8 bg-[#71ae29]" />
+            <span>INTELIGÊNCIA REGULATÓRIA</span>
           </div>
-        </div>
 
-        {/* Center Content & Value Proposition */}
-        <div className="my-10 lg:my-auto max-w-xl z-10">
-          {/* Sector Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-300/60 mb-6">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-            <span className="text-xs font-bold tracking-wide uppercase text-emerald-900">
-              Importação de Bebidas &amp; Vinhos
+          <h1 className="text-[42px] xl:text-[58px] font-medium leading-[1.09] tracking-[-0.04em] text-white">
+            Inteligência para
+            <br />
+            <span className="inline-block">
+              cada decisão.
+              <span className="mt-6 block h-1 w-[74px] rounded-full bg-[#71ae29]" />
             </span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-brand-navy leading-[1.18]">
-            Apoio à decisão para <br className="hidden sm:inline" />
-            <span className="text-brand-green">conformidade documental</span> <br className="hidden sm:inline" />
-            em importações reguladas.
           </h1>
 
-          {/* Subheading */}
-          <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            Validação documental ponta a ponta, motor de regras versionado, trilha de auditoria completa e monitor regulatório multi-fonte — com precisão cirúrgica em vinhos importados no Brasil.
+          <p className="mt-6 text-[15px] leading-[1.85] text-[#afc3dd]">
+            Documentos conectados. Evidências organizadas.
+            <br />O controle da operação nas suas mãos.
           </p>
 
-          {/* Feature Bullets */}
-          <div className="mt-8 space-y-4">
-            <div className="flex items-start space-x-3.5">
-              <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-md bg-emerald-100/90 text-emerald-800 flex items-center justify-center border border-emerald-300/40">
-                <FileCheck2 className="w-3.5 h-3.5 stroke-[2.5]" />
-              </div>
-              <span className="text-sm sm:text-base text-slate-700 font-medium">
-                Parecer de conformidade com evidências e score automatizado
+          {/* Flow Preview Card */}
+          <div
+            aria-label="Fluxo: documentos, análise e revisão humana"
+            className="mt-9 max-w-[470px] rounded-[15px] border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md"
+          >
+            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+              <span className="grid h-11 w-10 shrink-0 place-items-center rounded-[7px] border border-[#8eb568]/30 bg-[#71ae29]/10 text-[#c4de9f]">
+                <FileText className="h-5 w-5" />
               </span>
-            </div>
-
-            <div className="flex items-start space-x-3.5">
-              <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-md bg-emerald-100/90 text-emerald-800 flex items-center justify-center border border-emerald-300/40">
-                <GitBranch className="w-3.5 h-3.5 stroke-[2.5]" />
-              </div>
-              <span className="text-sm sm:text-base text-slate-700 font-medium">
-                Regras versionadas com trilha de auditoria completa e rastreabilidade
-              </span>
-            </div>
-
-            <div className="flex items-start space-x-3.5">
-              <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-md bg-emerald-100/90 text-emerald-800 flex items-center justify-center border border-emerald-300/40">
-                <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
-              </div>
-              <span className="text-sm sm:text-base text-slate-700 font-medium">
-                Isolamento multi-tenant de dados e supervisão humana obrigatória
-              </span>
-            </div>
-          </div>
-
-          {/* Wine Sector Inspiration Badge */}
-          <div className="mt-10 p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-emerald-100 flex items-center gap-4 shadow-sm">
-            <div className="w-12 h-12 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-xl flex-shrink-0">
-              🍇
-            </div>
-            <div>
-              <div className="text-xs uppercase tracking-wider font-bold text-brand-green">
-                Especialidade Vitivinícola
-              </div>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Integrado com padrões MAPA, análise de certificados analíticos, contrarrótulos e dossiês de desembaraço.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Legal Disclaimer Footer */}
-        <div className="pt-6 border-t border-slate-200/80 z-10">
-          <p className="text-xs text-slate-500 flex items-center gap-2">
-            <Info className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-            Sistema de apoio à decisão — não substitui a análise do especialista humano.
-          </p>
-        </div>
-      </section>
-
-      {/* ── RIGHT AUTH SECTION (LOGIN CARD) ── */}
-      <section className="lg:w-5/12 flex items-center justify-center p-6 sm:p-10 lg:p-12 bg-[#FAF9F6]">
-        <div className="w-full max-w-md">
-          {/* Card */}
-          <div className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 custom-shadow">
-            {/* Header */}
-            <div className="flex items-center space-x-3.5 mb-7">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-brand-green">
-                <Lock className="w-6 h-6 stroke-[2]" />
-              </div>
               <div>
-                <h2 className="text-xl font-bold text-brand-navy">Acessar Painel</h2>
-                <p className="text-xs text-slate-500 font-medium">RegulaDoc AI — Validação Regulatória</p>
+                <strong className="block text-[14px] font-medium text-white">Do documento à evidência</strong>
+                <small className="text-[12px] text-[#a9bdd6]">A decisão continua com você.</small>
               </div>
+              <ShieldCheck className="ml-auto h-5 w-5 text-[#71ae29]" />
             </div>
 
-            {/* Form */}
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        E-mail corporativo
-                      </FormLabel>
-                      <FormControl>
+            <div className="mt-5 flex items-center justify-between gap-2">
+              <div className="flex flex-1 flex-col items-center gap-2 text-[11px] text-[#c7d1df]">
+                <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-[#71ae29]/30 bg-[#71ae29]/10 text-[#b8d894]">
+                  <FileText className="h-3.5 w-3.5" />
+                </span>
+                <span>Documentos</span>
+              </div>
+              <span className="mb-5 h-px w-8 bg-[#7a986b]/50" />
+              <div className="flex flex-1 flex-col items-center gap-2 text-[11px] text-[#c7d1df]">
+                <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-[#71ae29]/30 bg-[#71ae29]/10 text-[#b8d894]">
+                  <Activity className="h-3.5 w-3.5" />
+                </span>
+                <span>Análise inteligente</span>
+              </div>
+              <span className="mb-5 h-px w-8 bg-[#7a986b]/50" />
+              <div className="flex flex-1 flex-col items-center gap-2 text-[11px] text-[#c7d1df]">
+                <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-[#71ae29]/30 bg-[#71ae29]/10 text-[#b8d894]">
+                  <Check className="h-3.5 w-3.5" />
+                </span>
+                <span>Revisão humana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer className="flex items-center justify-between gap-4 pt-2">
+          <div className="flex flex-col gap-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a8b9ce]">
+              DESENVOLVIDO POR
+            </span>
+            <Nx4tLogo variant="clara-tagline" width={200} />
+          </div>
+          <span className="hidden xl:block text-right text-[12px] leading-[1.8] text-[#9db3cf]">
+            Comércio exterior
+            <br />
+            com mais clareza.
+          </span>
+        </footer>
+      </aside>
+
+      {/* ── PAINEL DIREITO (CARTÃO DE ACESSO FLUTUANTE) ── */}
+      <main className="relative flex flex-col items-center justify-center px-5 py-16 sm:px-8">
+        {/* Ações superiores: Portal do cliente + Tema + Reverter visual */}
+        <div className="absolute right-5 top-5 flex items-center gap-2.5 text-[11px] text-[#6e7d91] dark:text-[#a6b4c8]">
+          <span className="hidden sm:inline-flex items-center gap-1.5 mr-1">
+            <ShieldCheck className="h-4 w-4 text-[#71ae29]" />
+            <span>Portal do cliente</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={toggleColorMode}
+            aria-label={colorMode === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+            title={colorMode === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+            className="grid h-9 w-9 place-items-center rounded-[10px] border border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30] text-[#1c293a] dark:text-[#e5edf7] hover:bg-[#eef1f5] dark:hover:bg-[#1d2d43] transition cursor-pointer"
+          >
+            {colorMode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIdentity("classic")}
+            title="Retornar ao formato visual anterior"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30] px-2.5 text-[11px] font-medium text-[#6b7686] dark:text-[#a6b4c8] hover:text-[#1c293a] dark:hover:text-white transition cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Visual anterior</span>
+          </button>
+        </div>
+
+        {/* Cartão de Login */}
+        <div className="w-full max-w-[432px] my-6 rounded-[21px] border border-[#e1e7ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30] p-7 sm:p-9 shadow-[0_12px_45px_rgba(8,38,82,0.06)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]">
+          {/* Marca mobile */}
+          <div className="mb-6 border-b border-[#edf0f5] dark:border-[#2a3a50] pb-5 lg:hidden">
+            <RegulaDocWordmark onDark={false} />
+          </div>
+
+          <div className="hidden lg:grid mb-5 h-[45px] w-[45px] place-items-center rounded-[13px] border border-[#e4eaf2] dark:border-[#35475f] bg-[#f0f4f9] dark:bg-[#0e1929] text-[#082652] dark:text-[#a1d16b]">
+            <Lock className="h-5 w-5" />
+          </div>
+
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#708093] dark:text-[#a6b4c8] mb-2">
+            SEU WORKSPACE REGULATÓRIO
+          </p>
+          <h2 className="text-[28px] font-semibold tracking-[-0.03em] leading-tight text-[#1c293a] dark:text-[#e5edf7]">
+            Acesse sua operação.
+          </h2>
+          <p className="mt-2 mb-6 text-[13px] text-[#788699] dark:text-[#a6b4c8]">
+            Bem-vindo de volta. Vamos continuar?
+          </p>
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-[12px] font-semibold text-[#415269] dark:text-[#a6b4c8]">
+                      E-mail profissional
+                    </FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <Mail className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#91a1b5]" />
                         <Input
                           type="email"
                           placeholder="analista@demo.com"
-                          className="block w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50/70 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-brand-green transition duration-150 ease-in-out placeholder:text-slate-400"
+                          autoComplete="username"
+                          className="h-[48px] rounded-[9px] border-[#dde5ee] dark:border-[#35475f] bg-[#fafbfd] dark:bg-[#0e1929] pl-10 pr-4 text-[14px] text-[#1c293a] dark:text-[#e5edf7] focus-visible:border-[#7c9cc4] dark:focus-visible:border-[#a1d16b] focus-visible:bg-white dark:focus-visible:bg-[#0e1929] focus-visible:ring-2 focus-visible:ring-[#082652]/10 dark:focus-visible:ring-[#a1d16b]/20"
                           {...field}
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <FormLabel className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
-                          Senha
-                        </FormLabel>
-                        <span className="text-xs text-brand-green hover:text-brand-greenHover font-semibold transition cursor-pointer">
-                          Esqueceu?
-                        </span>
                       </div>
-                      <FormControl>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-[12px] font-semibold text-[#415269] dark:text-[#a6b4c8]">
+                      Senha
+                    </FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <Lock className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#91a1b5]" />
                         <Input
-                          type="password"
+                          type={showPassword ? "text" : "password"}
                           placeholder="••••••••"
-                          className="block w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50/70 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-brand-green transition duration-150 ease-in-out placeholder:text-slate-400"
+                          autoComplete="current-password"
+                          className="h-[48px] rounded-[9px] border-[#dde5ee] dark:border-[#35475f] bg-[#fafbfd] dark:bg-[#0e1929] pl-10 pr-11 text-[14px] text-[#1c293a] dark:text-[#e5edf7] focus-visible:border-[#7c9cc4] dark:focus-visible:border-[#a1d16b] focus-visible:bg-white dark:focus-visible:bg-[#0e1929] focus-visible:ring-2 focus-visible:ring-[#082652]/10 dark:focus-visible:ring-[#a1d16b]/20"
                           {...field}
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                          className="absolute right-2 grid h-8 w-8 place-items-center rounded-md text-[#7d8895] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
+                        >
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                {/* Remember Checkbox */}
-                <div className="flex items-center justify-between pt-1">
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input
-                      defaultChecked
-                      type="checkbox"
-                      className="w-4 h-4 rounded text-brand-green border-slate-300 focus:ring-brand-green accent-brand-green"
-                    />
-                    <span className="text-xs text-slate-600 font-medium">Lembrar sessão segura</span>
-                  </label>
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full mt-2 py-3 px-4 bg-brand-green hover:bg-brand-greenHover disabled:opacity-70 text-white font-semibold text-sm rounded-lg shadow-md shadow-emerald-800/15 hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-green cursor-pointer"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin mr-1.5" />
-                      <span>Entrando no Sistema…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Entrar no Sistema</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </form>
-            </Form>
-
-            {/* Test Credentials Box */}
-            <div className="mt-7 pt-5 border-t border-dashed border-slate-200">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Ambiente de Teste</span>
-                <span className="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold tracking-tight">
-                  demo1234
+              <div className="flex items-center justify-between pt-0.5 text-[12px]">
+                <label className="flex items-center gap-2 cursor-pointer text-[#616c7b] dark:text-[#a6b4c8]">
+                  <input
+                    defaultChecked
+                    type="checkbox"
+                    className="h-4 w-4 rounded accent-[#082652] dark:accent-[#a1d16b]"
+                  />
+                  <span>Lembrar meu e-mail</span>
+                </label>
+                <span className="font-semibold text-[#082652] dark:text-[#a1d16b] cursor-pointer hover:underline">
+                  Esqueci minha senha
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mb-3">
-                Clique em uma das credenciais para carregar o perfil de teste:
-              </p>
 
-              <div className="space-y-2">
-                {TEST_ACCOUNTS.map((acc) => {
-                  const isSelected = activeAccount === acc.email;
-                  return (
-                    <button
-                      key={acc.email}
-                      type="button"
-                      onClick={() => fillCredentials(acc.email)}
-                      className={`w-full flex items-center justify-between p-2 rounded-lg border transition text-left cursor-pointer ${
-                        isSelected
-                          ? "bg-emerald-50/80 border-emerald-300/80 shadow-xs"
-                          : "bg-slate-50 hover:bg-emerald-50/70 border-slate-200/80 hover:border-emerald-300/60"
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <span
-                          className={`w-2 h-2 rounded-full ${
-                            isSelected ? "bg-emerald-500 ring-2 ring-emerald-300" : "bg-slate-400"
-                          }`}
-                        />
-                        <div>
-                          <span className={`text-xs font-medium block leading-tight ${isSelected ? "text-brand-navy font-semibold" : "text-slate-800"}`}>
-                            {acc.name}
-                          </span>
-                          <span className="text-[10px] text-slate-400 block font-normal">
-                            {acc.email}
-                          </span>
-                        </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-2 flex h-[50px] w-full items-center justify-between rounded-[9px] bg-[#082652] hover:bg-[#123966] dark:bg-[#a1d16b] dark:hover:bg-[#b0de7d] px-4 text-[13px] font-semibold text-white dark:text-[#102018] shadow-[0_5px_12px_rgba(8,38,82,0.12)] transition-all disabled:opacity-70 cursor-pointer"
+              >
+                {loading ? (
+                  <span className="flex w-full items-center justify-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Entrando na plataforma…</span>
+                  </span>
+                ) : (
+                  <>
+                    <span>Entrar na plataforma</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          </Form>
+
+          <p className="mt-5 text-center text-[12px] text-[#6b7686] dark:text-[#a6b4c8]">
+            Ainda não tem uma conta?{" "}
+            <Link
+              href="/onboarding"
+              className="font-semibold text-[#082652] dark:text-[#a1d16b] hover:underline ml-1"
+            >
+              Criar conta
+            </Link>
+          </p>
+
+          <div className="my-5 h-px bg-[#edf1f5] dark:bg-[#2a3a50]" />
+
+          {/* Ambiente de Teste */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#415269] dark:text-[#a6b4c8]">
+                Ambiente de Teste
+              </span>
+              <span className="rounded bg-[#eef1f5] dark:bg-[#24364c] px-2 py-0.5 text-[11px] font-semibold text-[#1c293a] dark:text-[#e5edf7]">
+                demo1234
+              </span>
+            </div>
+
+            <div className="space-y-1.5">
+              {TEST_ACCOUNTS.map((acc) => {
+                const isSelected = activeAccount === acc.email;
+                return (
+                  <button
+                    key={acc.email}
+                    type="button"
+                    onClick={() => fillCredentials(acc.email)}
+                    className={`w-full flex items-center justify-between rounded-[9px] border px-3 py-2 text-left transition cursor-pointer ${
+                      isSelected
+                        ? "border-[#71ae29]/60 bg-[#edf6ef]/70 dark:border-[#a1d16b]/50 dark:bg-[#203d32]/60"
+                        : "border-[#e5e9ef] dark:border-[#2a3a50] bg-[#fafbfd] dark:bg-[#0e1929] hover:border-[#71ae29]/40"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`h-2 w-2 shrink-0 rounded-full ${
+                          isSelected ? "bg-[#71ae29] dark:bg-[#a1d16b]" : "bg-[#94a3b8]"
+                        }`}
+                      />
+                      <div className="min-w-0">
+                        <span className="block truncate text-[12px] font-semibold text-[#1c293a] dark:text-[#e5edf7]">
+                          {acc.name}
+                        </span>
+                        <span className="block truncate text-[10px] text-[#6b7686] dark:text-[#a6b4c8]">
+                          {acc.email}
+                        </span>
                       </div>
-                      <span className={`text-[11px] font-semibold ${isSelected ? "text-brand-green" : "text-slate-500"}`}>
-                        {acc.role}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Footer inside card */}
-            <div className="mt-6 text-center text-xs text-slate-500">
-              Nova organização?{" "}
-              <Link href="/onboarding" className="font-bold text-brand-navy hover:text-brand-green hover:underline ml-1">
-                Configurar agora
-              </Link>
+                    </div>
+                    <span className="shrink-0 text-[11px] font-semibold text-[#082652] dark:text-[#a1d16b]">
+                      {acc.role}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Security badges below card */}
-          <div className="mt-6 flex items-center justify-center space-x-6 text-xs text-slate-500">
-            <div className="flex items-center space-x-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Criptografia 256-bit</span>
-            </div>
-            <span className="text-slate-300">•</span>
-            <div className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>LGPD Compliance</span>
-            </div>
-          </div>
+          <p className="mt-4 flex items-start gap-2 text-[11px] leading-[1.6] text-[#7c8a9c] dark:text-[#a6b4c8]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <span>Sistema de apoio à decisão — não substitui a análise do especialista humano.</span>
+          </p>
         </div>
-      </section>
-    </main>
+
+        {/* Rodapé com marca oficial NX4T */}
+        <footer className="mt-4 flex items-center justify-center gap-5 text-[11px] text-[#7d8b9d] dark:text-[#a6b4c8]">
+          <Nx4tLogo
+            variant={colorMode === "dark" ? "branca-verde" : "azul-verde"}
+            width={96}
+          />
+          <span>© 2026 · RegulaDoc AI</span>
+        </footer>
+      </main>
+    </section>
   );
 }

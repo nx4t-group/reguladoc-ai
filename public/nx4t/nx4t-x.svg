@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="589 15 550 539" role="img" aria-labelledby="title"><title id="title">Símbolo X da NX4T</title>
+    <g id="letra-x" fill="#71AE29">
+      <polygon points="672,126 807,282 847,240 752,126"/>
+      <polygon points="663,480 736,480 1025.7,162.7 984.0,124.8"/>
+      <path d="M 984 126
+A 37 37 0 1 0 1058 126
+A 37 37 0 1 0 984 126
+Z
+M 1001 126
+A 20 20 0 1 1 1041 126
+A 20 20 0 1 1 1001 126
+Z" fill-rule="evenodd"/>
+      <polygon points="880,352 988,480 1065,480 918,313"/>
+    </g>
+</svg>

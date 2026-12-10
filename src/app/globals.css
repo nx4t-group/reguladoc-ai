@@ -131,6 +131,61 @@
     --sidebar-border: 222 35% 14%;
   }
 
+  /* ── Identidade Visual NX4T (Pasta Layout) — Light Mode ── */
+  html[data-ui-identity="nx4t"] {
+    --background: 216 33% 97%;          /* #f5f7fa */
+    --foreground: 214 35% 17%;          /* #1c293a */
+    --card: 0 0% 100%;                  /* #ffffff */
+    --card-foreground: 214 35% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 35% 17%;
+    --primary: 216 82% 18%;             /* #082652 NX4T Navy */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 28% 95%;           /* #eef1f5 */
+    --secondary-foreground: 214 35% 17%;
+    --muted: 216 25% 95%;
+    --muted-foreground: 215 11% 47%;    /* #6b7686 */
+    --accent: 87 62% 42%;               /* #71ae29 NX4T Lime */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 358 52% 47%;         /* #b83a3f */
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 24% 92%;              /* #e5e9ef */
+    --input: 212 29% 90%;               /* #dde5ee */
+    --ring: 216 82% 18%;
+    --radius: 0.875rem;                 /* 14px */
+
+    --sidebar-background: 216 82% 18%;  /* #082652 */
+    --sidebar-foreground: 214 25% 75%;
+    --sidebar-muted: 215 18% 58%;
+    --sidebar-accent: 87 62% 42%;       /* #71ae29 */
+    --sidebar-border: 216 40% 25%;
+  }
+
+  /* ── Identidade Visual NX4T (Pasta Layout) — Dark Mode ── */
+  html[data-ui-identity="nx4t"][data-theme="dark"],
+  html[data-ui-identity="nx4t"].dark {
+    color-scheme: dark;
+    --background: 220 49% 8%;           /* #0b1220 */
+    --foreground: 213 53% 93%;          /* #e5edf7 */
+    --card: 215 43% 13%;                /* #131f30 */
+    --card-foreground: 213 53% 93%;
+    --popover: 215 43% 13%;
+    --popover-foreground: 213 53% 93%;
+    --primary: 88 53% 62%;              /* #a1d16b */
+    --primary-foreground: 150 33% 9%;   /* #102018 */
+    --secondary: 213 36% 22%;           /* #24364c */
+    --secondary-foreground: 213 53% 93%;
+    --muted: 215 39% 16%;               /* #19273b */
+    --muted-foreground: 215 25% 72%;    /* #a6b4c8 */
+    --accent: 88 53% 62%;               /* #a1d16b */
+    --accent-foreground: 150 33% 9%;
+    --destructive: 2 100% 83%;          /* #ffaaa8 */
+    --destructive-foreground: 220 49% 8%;
+    --border: 215 31% 24%;              /* #2a3a50 */
+    --input: 214 28% 29%;               /* #35475f */
+    --ring: 88 53% 62%;
+  }
+
   * {
     @apply border-border;
   }
@@ -211,6 +266,155 @@
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(228, 219, 206, 0.9);
+  }
+
+  /* ── Sobrescrita NX4T para páginas internas (mantém fallback imediato para Classic) ── */
+  html[data-ui-identity="nx4t"] .craft-bg {
+    background-color: #f5f7fa;
+    background-image: none;
+    color: #1c293a;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .craft-bg,
+  html[data-ui-identity="nx4t"].dark .craft-bg {
+    background-color: #0b1220;
+    background-image: none;
+    color: #e5edf7;
+  }
+  html[data-ui-identity="nx4t"] .card-craft {
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    box-shadow: none;
+  }
+  html[data-ui-identity="nx4t"] .card-craft:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 16px rgba(8, 38, 82, 0.05);
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .card-craft,
+  html[data-ui-identity="nx4t"].dark .card-craft {
+    background: #131f30;
+    border-color: #2a3a50;
+    color: #e5edf7;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .card-craft:hover,
+  html[data-ui-identity="nx4t"].dark .card-craft:hover {
+    border-color: #3a4f6b;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Helpers responsivos à identidade visual (Classic vs NX4T Light/Dark) */
+  html[data-ui-identity="nx4t"] .nx4t-heading {
+    font-family: var(--font-geist-sans), Inter, "Segoe UI", system-ui, sans-serif;
+    color: #1c293a;
+    letter-spacing: -0.025em;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-heading,
+  html[data-ui-identity="nx4t"].dark .nx4t-heading {
+    color: #e5edf7;
+  }
+
+  html[data-ui-identity="nx4t"] .nx4t-btn-primary {
+    background-color: #082652;
+    border-color: #082652;
+    color: #ffffff;
+  }
+  html[data-ui-identity="nx4t"] .nx4t-btn-primary:hover {
+    background-color: #123966;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-btn-primary,
+  html[data-ui-identity="nx4t"].dark .nx4t-btn-primary {
+    background-color: #a1d16b;
+    border-color: #a1d16b;
+    color: #102018;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-btn-primary:hover,
+  html[data-ui-identity="nx4t"].dark .nx4t-btn-primary:hover {
+    background-color: #b0de7d;
+  }
+
+  html[data-ui-identity="nx4t"] .nx4t-accent-link {
+    color: #082652;
+  }
+  html[data-ui-identity="nx4t"] .nx4t-accent-link:hover {
+    color: #123966;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-accent-link,
+  html[data-ui-identity="nx4t"].dark .nx4t-accent-link {
+    color: #a1d16b;
+  }
+
+  html[data-ui-identity="nx4t"] .nx4t-telemetry {
+    background-color: #ffffff;
+    border-color: #e5e9ef;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-telemetry,
+  html[data-ui-identity="nx4t"].dark .nx4t-telemetry {
+    background-color: #131f30;
+    border-color: #2a3a50;
+    color: #a6b4c8;
+  }
+
+  html[data-ui-identity="nx4t"] .nx4t-table-head {
+    background-color: #f9fafc;
+    border-color: #edf0f4;
+    color: #8c96a4;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-table-head,
+  html[data-ui-identity="nx4t"].dark .nx4t-table-head {
+    background-color: #19273b;
+    border-color: #2a3a50;
+    color: #b5c4d8;
+  }
+
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-table-body,
+  html[data-ui-identity="nx4t"].dark .nx4t-table-body {
+    background-color: #131f30;
+    border-color: #2a3a50;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-table-body tr:hover,
+  html[data-ui-identity="nx4t"].dark .nx4t-table-body tr:hover {
+    background-color: #1d2d43;
+  }
+
+  html[data-ui-identity="nx4t"] .nx4t-table-foot {
+    background-color: #ffffff;
+    border-color: #e5e9ef;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .nx4t-table-foot,
+  html[data-ui-identity="nx4t"].dark .nx4t-table-foot {
+    background-color: #131f30;
+    border-color: #2a3a50;
+    color: #a6b4c8;
+  }
+
+  /* Painel editorial do Login NX4T */
+  .nx4t-login-story {
+    background: #082652;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .nx4t-login-story::before {
+    content: "";
+    position: absolute;
+    width: 680px;
+    height: 680px;
+    top: 29%;
+    right: -435px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px rgba(255, 255, 255, 0.015), 0 0 0 130px rgba(255, 255, 255, 0.01);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .nx4t-login-story::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, transparent 5%, black 85%);
+    pointer-events: none;
+    z-index: -1;
   }
 
   /* Skeleton shimmer animation */

@@ -5,6 +5,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthSessionProvider } from "@/components/providers/session-provider";
+import { VisualThemeProvider } from "@/components/providers/visual-theme-provider";
 import { DevToolsGuard } from "@/components/security/dev-tools-guard";
 
 const geistSans = localFont({
@@ -33,21 +34,51 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `
+(function(){
+  try {
+    var defId = ${JSON.stringify(process.env.NEXT_PUBLIC_DEFAULT_UI_IDENTITY === "classic" ? "classic" : "nx4t")};
+    var id = localStorage.getItem('reguladoc-identity') || defId;
+    if (id !== 'nx4t' && id !== 'classic') id = defId;
+    var theme = localStorage.getItem('reguladoc-theme') || 'light';
+    if (theme !== 'dark' && theme !== 'light') theme = 'light';
+    var root = document.documentElement;
+    root.dataset.uiIdentity = id;
+    var eff = id === 'nx4t' ? theme : 'light';
+    root.dataset.theme = eff;
+    if (eff === 'dark') root.classList.add('dark');
+    else root.classList.remove('dark');
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="pt-BR"
+      data-ui-identity={process.env.NEXT_PUBLIC_DEFAULT_UI_IDENTITY === "classic" ? "classic" : "nx4t"}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <meta name="theme-color" content="#082652" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased">
         <DevToolsGuard />
-        <AuthSessionProvider>
-          <TooltipProvider delayDuration={200}>
-            {children}
-            <Toaster position="top-right" />
-          </TooltipProvider>
-        </AuthSessionProvider>
+        <VisualThemeProvider>
+          <AuthSessionProvider>
+            <TooltipProvider delayDuration={200}>
+              {children}
+              <Toaster position="top-right" />
+            </TooltipProvider>
+          </AuthSessionProvider>
+        </VisualThemeProvider>
       </body>
     </html>
   );
