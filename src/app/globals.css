@@ -190,13 +190,39 @@
     @apply border-border;
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    min-height: 100dvh;
     font-feature-settings:
       "cv02",
       "cv03",
       "cv04",
       "cv11";
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Evita zoom automático do iOS Safari ao focar campos em telas móveis */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
   }
 
   /* ── Scrollbar ── */

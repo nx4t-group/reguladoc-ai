@@ -105,13 +105,13 @@ export function Topbar({
   return (
     <header
       className={cn(
-        "z-30 flex items-center justify-between px-6 lg:px-8 transition-colors",
+        "z-30 flex items-center justify-between px-3 sm:px-6 lg:px-8 pt-[env(safe-area-inset-top)] transition-colors",
         isNx4t
-          ? "sticky top-0 h-[72px] border-b border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30]"
-          : "relative h-16 border-b border-stone-200 bg-white shadow-xs",
+          ? "sticky top-0 min-h-[60px] sm:h-[72px] border-b border-[#e5e9ef] dark:border-[#2a3a50] bg-white dark:bg-[#131f30]"
+          : "relative min-h-[60px] sm:h-16 border-b border-stone-200 bg-white shadow-xs",
       )}
     >
-      <div className="flex items-center gap-3 flex-1 max-w-xl">
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-xl">
         {isNx4t && (
           <button
             type="button"
@@ -139,15 +139,15 @@ export function Topbar({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => results.length > 0 && setOpen(true)}
-                placeholder="Buscar dossiê, importador, vinho, lote ou certificado analítico…"
+                placeholder="Buscar dossiê, importador ou vinho…"
                 className={cn(
-                  "w-full pl-10 pr-12 py-2 rounded-lg text-sm transition",
+                  "w-full pl-9 sm:pl-10 pr-3 sm:pr-12 py-2 rounded-lg text-sm transition",
                   isNx4t
                     ? "border-[#e5e9ef] dark:border-[#35475f] bg-[#f8fafc] dark:bg-[#0e1929] text-[#1c293a] dark:text-[#e5edf7] placeholder:text-[#99a2ae] focus:bg-white dark:focus:bg-[#0e1929] focus:ring-1 focus:ring-[#082652] dark:focus:ring-[#a1d16b] focus:border-[#082652] dark:focus:border-[#a1d16b]"
                     : "border-stone-200 placeholder-stone-400 bg-stone-50/70 focus:bg-white focus:ring-1 focus:ring-bordeaux-800 focus:border-bordeaux-800",
                 )}
               />
-              <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+              <div className="hidden sm:flex absolute inset-y-0 right-0 pr-3 items-center pointer-events-none">
                 <kbd
                   className={cn(
                     "text-[10px] font-sans font-medium px-1.5 py-0.5 rounded",
@@ -164,7 +164,7 @@ export function Topbar({
           <PopoverContent
             align="start"
             className={cn(
-              "w-[480px] p-2 rounded-xl shadow-lg",
+              "w-[calc(100vw-1.5rem)] sm:w-[460px] max-w-[460px] p-2 rounded-xl shadow-lg",
               isNx4t
                 ? "bg-white dark:bg-[#131f30] border-[#e5e9ef] dark:border-[#2a3a50]"
                 : "bg-white border-stone-200",
@@ -198,7 +198,7 @@ export function Topbar({
       </div>
 
       {/* Ações do Cabeçalho & Perfil */}
-      <div className="flex items-center gap-3 ml-4">
+      <div className="flex items-center gap-1.5 sm:gap-3 ml-2 sm:ml-4 shrink-0">
         {/* Alternador de Tema Claro/Escuro (no modo NX4T) */}
         {isNx4t && (
           <button

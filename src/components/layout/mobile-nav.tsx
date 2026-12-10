@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -16,6 +17,7 @@ export function MobileNav({ role }: { role: Role }) {
   const pathname = usePathname();
   const { identity } = useVisualTheme();
   const isNx4t = identity === "nx4t";
+  const [open, setOpen] = React.useState(false);
 
   const visibleSections = NAV_SECTIONS.map((section) => {
     if (section.roles && !section.roles.includes(role)) return null;
@@ -25,9 +27,9 @@ export function MobileNav({ role }: { role: Role }) {
   }).filter(Boolean) as typeof NAV_SECTIONS;
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden">
+        <Button variant="ghost" size="icon" className="lg:hidden h-10 w-10 shrink-0">
           <Menu className="h-5 w-5" />
           <span className="sr-only">Abrir menu</span>
         </Button>
@@ -35,7 +37,7 @@ export function MobileNav({ role }: { role: Role }) {
       <SheetContent
         side="left"
         className={cn(
-          "flex w-72 flex-col p-0",
+          "flex w-[min(85vw,18rem)] flex-col p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
           isNx4t
             ? "border-r border-white/10 bg-[#082652] text-[#aab6c8]"
             : "border-r border-stone-800/80 sidebar-wood text-stone-300",
@@ -76,6 +78,7 @@ export function MobileNav({ role }: { role: Role }) {
                     <Link
                       key={item.href}
                       href={item.href}
+                      onClick={() => setOpen(false)}
                       className={cn(
                         "relative flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm transition-all",
                         isNx4t

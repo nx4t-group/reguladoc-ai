@@ -191,7 +191,7 @@ export default async function DashboardPage() {
       {/* ── END: OperationalHeading ── */}
 
       {/* ── BEGIN: StatusMetricCards ── */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-purpose="kpi-status-grid">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" data-purpose="kpi-status-grid">
         {/* Card 1: Aguardando documentos */}
         <Link
           href="/painel/dossiers?filter=awaiting_docs"
@@ -297,7 +297,7 @@ export default async function DashboardPage() {
       {/* ── END: StatusMetricCards ── */}
 
       {/* ── BEGIN: EngineTelemetryStrip ── */}
-      <section className="nx4t-telemetry bg-white/90 border border-stone-200 rounded-xl px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-sm text-xs" data-purpose="engine-telemetry">
+      <section className="nx4t-telemetry bg-white/90 border border-stone-200 rounded-xl px-4 py-3 sm:px-6 sm:py-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shadow-sm text-xs" data-purpose="engine-telemetry">
         <div className="flex items-center gap-2 text-stone-600">
           <Clock className="w-4 h-4 text-stone-400" />
           <span className="text-stone-500">Tempo médio de análise:</span>

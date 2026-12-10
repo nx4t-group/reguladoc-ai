@@ -54,7 +54,7 @@ export function AppShell({
 
       <div
         className={cn(
-          "flex min-h-screen flex-col transition-[padding] duration-200 print:pl-0 print:min-h-0",
+          "flex min-h-[100dvh] min-w-0 flex-col transition-[padding] duration-200 print:pl-0 print:min-h-0",
           isNx4t ? (sidebarCollapsed ? "lg:pl-[80px]" : "lg:pl-[260px]") : "lg:pl-72",
         )}
       >
@@ -69,7 +69,7 @@ export function AppShell({
           />
         </div>
 
-        <main className="flex-1 px-6 py-6 lg:px-10 lg:py-8 print:p-0 print:m-0 print:bg-white">
+        <main className="flex-1 min-w-0 px-3.5 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6 lg:px-10 lg:py-8 print:p-0 print:m-0 print:bg-white">
           <div className="mx-auto w-full max-w-[1600px] print:max-w-none print:p-0">
             {children}
 
