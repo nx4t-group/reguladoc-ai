@@ -412,6 +412,132 @@
     color: #a6b4c8;
   }
 
+  /* ── Unificação global NX4T para TODOS os corpos internos (mantendo Classic 100% preservado) ── */
+  html[data-ui-identity="nx4t"] .font-serif {
+    font-family: var(--font-geist-sans), Inter, "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  html[data-ui-identity="nx4t"] .glass-panel,
+  html[data-ui-identity="nx4t"] .glass-card {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: #e5e9ef;
+    box-shadow: none;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] .glass-panel,
+  html[data-ui-identity="nx4t"].dark .glass-panel,
+  html[data-ui-identity="nx4t"][data-theme="dark"] .glass-card,
+  html[data-ui-identity="nx4t"].dark .glass-card {
+    background: #131f30;
+    border-color: #2a3a50;
+    color: #e5edf7;
+  }
+
+  /* Remapeia tons Wine Craft / Bordeaux / Parchment / Foliage para paleta oficial NX4T */
+  html[data-ui-identity="nx4t"] [class*="bg-parchment"] {
+    background-color: #f8fafc !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] [class*="bg-parchment"],
+  html[data-ui-identity="nx4t"].dark [class*="bg-parchment"] {
+    background-color: #19273b !important;
+  }
+  html[data-ui-identity="nx4t"] [class*="border-parchment"] {
+    border-color: #e5e9ef !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] [class*="border-parchment"],
+  html[data-ui-identity="nx4t"].dark [class*="border-parchment"] {
+    border-color: #2a3a50 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.bg-bordeaux-700, .bg-bordeaux-800, .bg-bordeaux-900, .bg-bordeaux-950, .bg-wine-700, .bg-wine-800, .bg-wine-900, .bg-wine-950) {
+    background-color: #082652 !important;
+    border-color: #082652 !important;
+    color: #ffffff !important;
+  }
+  html[data-ui-identity="nx4t"] :is(.hover\:bg-bordeaux-900, .hover\:bg-wine-900):hover {
+    background-color: #123966 !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.bg-bordeaux-700, .bg-bordeaux-800, .bg-bordeaux-900, .bg-bordeaux-950, .bg-wine-700, .bg-wine-800, .bg-wine-900, .bg-wine-950),
+  html[data-ui-identity="nx4t"].dark :is(.bg-bordeaux-700, .bg-bordeaux-800, .bg-bordeaux-900, .bg-bordeaux-950, .bg-wine-700, .bg-wine-800, .bg-wine-900, .bg-wine-950) {
+    background-color: #a1d16b !important;
+    border-color: #a1d16b !important;
+    color: #102018 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.bg-bordeaux-50, .bg-bordeaux-100, .bg-wine-50, .bg-wine-100) {
+    background-color: #eef3ff !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.bg-bordeaux-50, .bg-bordeaux-100, .bg-wine-50, .bg-wine-100),
+  html[data-ui-identity="nx4t"].dark :is(.bg-bordeaux-50, .bg-bordeaux-100, .bg-wine-50, .bg-wine-100) {
+    background-color: #1e3455 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.text-bordeaux-700, .text-bordeaux-800, .text-bordeaux-900, .text-bordeaux-950, .text-wine-600, .text-wine-700, .text-wine-800, .text-wine-900, .text-wine-950) {
+    color: #082652 !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.text-bordeaux-700, .text-bordeaux-800, .text-bordeaux-900, .text-bordeaux-950, .text-wine-600, .text-wine-700, .text-wine-800, .text-wine-900, .text-wine-950),
+  html[data-ui-identity="nx4t"].dark :is(.text-bordeaux-700, .text-bordeaux-800, .text-bordeaux-900, .text-bordeaux-950, .text-wine-600, .text-wine-700, .text-wine-800, .text-wine-900, .text-wine-950) {
+    color: #e5edf7 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.text-foliage-700, .text-foliage-800, .text-foliage-900, .text-leaf-600, .text-leaf-700, .text-leaf-800) {
+    color: #256b47 !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.text-foliage-700, .text-foliage-800, .text-foliage-900, .text-leaf-600, .text-leaf-700, .text-leaf-800),
+  html[data-ui-identity="nx4t"].dark :is(.text-foliage-700, .text-foliage-800, .text-foliage-900, .text-leaf-600, .text-leaf-700, .text-leaf-800) {
+    color: #a1d7a4 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.bg-foliage-50, .bg-foliage-100, .bg-leaf-50, .bg-leaf-100) {
+    background-color: #edf6ef !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.bg-foliage-50, .bg-foliage-100, .bg-leaf-50, .bg-leaf-100),
+  html[data-ui-identity="nx4t"].dark :is(.bg-foliage-50, .bg-foliage-100, .bg-leaf-50, .bg-leaf-100) {
+    background-color: #203d32 !important;
+  }
+
+  html[data-ui-identity="nx4t"] :is(.bg-foliage-700, .bg-foliage-800, .bg-foliage-900, .bg-leaf-600, .bg-leaf-700, .bg-leaf-800) {
+    background-color: #082652 !important;
+    color: #ffffff !important;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.bg-foliage-700, .bg-foliage-800, .bg-foliage-900, .bg-leaf-600, .bg-leaf-700, .bg-leaf-800),
+  html[data-ui-identity="nx4t"].dark :is(.bg-foliage-700, .bg-foliage-800, .bg-foliage-900, .bg-leaf-600, .bg-leaf-700, .bg-leaf-800) {
+    background-color: #a1d16b !important;
+    color: #102018 !important;
+  }
+
+  html[data-ui-identity="nx4t"] [class*="from-wine-"] {
+    background-image: linear-gradient(135deg, #082652 0%, #103560 100%) !important;
+  }
+
+  /* Tabelas e cabeçalhos no padrão limpo NX4T */
+  html[data-ui-identity="nx4t"] table thead tr {
+    background-color: #f9fafc;
+    border-color: #edf0f4;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] table thead tr,
+  html[data-ui-identity="nx4t"].dark table thead tr {
+    background-color: #19273b;
+    border-color: #2a3a50;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.bg-white, .bg-stone-50, .bg-stone-100, .bg-slate-50):not(.print-page-single),
+  html[data-ui-identity="nx4t"].dark :is(.bg-white, .bg-stone-50, .bg-stone-100, .bg-slate-50):not(.print-page-single) {
+    background-color: #131f30;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.border-stone-200, .border-stone-300, .border-slate-200),
+  html[data-ui-identity="nx4t"].dark :is(.border-stone-200, .border-stone-300, .border-slate-200) {
+    border-color: #2a3a50;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.text-stone-900, .text-stone-800, .text-slate-900, .text-slate-800),
+  html[data-ui-identity="nx4t"].dark :is(.text-stone-900, .text-stone-800, .text-slate-900, .text-slate-800) {
+    color: #e5edf7;
+  }
+  html[data-ui-identity="nx4t"][data-theme="dark"] :is(.text-stone-700, .text-stone-600, .text-stone-500, .text-slate-600, .text-slate-500),
+  html[data-ui-identity="nx4t"].dark :is(.text-stone-700, .text-stone-600, .text-stone-500, .text-slate-600, .text-slate-500) {
+    color: #a6b4c8;
+  }
+
   /* Painel editorial do Login NX4T */
   .nx4t-login-story {
     background: #082652;

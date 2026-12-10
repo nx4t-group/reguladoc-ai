@@ -7,6 +7,8 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RegulaDocBrandMark } from "@/components/brand/reguladoc-brand";
+import { useVisualTheme } from "@/components/providers/visual-theme-provider";
 import { AuditTab } from "./audit-tab";
 import { DocumentsTab } from "./documents-tab";
 import { HeaderActions } from "./header-actions";
@@ -28,6 +30,8 @@ export function DossierDetail({
   missingRequiredDocuments,
   isExtractionSimulated,
 }: DossierDetailProps) {
+  const { identity } = useVisualTheme();
+  const isNx4t = identity === "nx4t";
   const [activeTab, setActiveTab] = React.useState("overview");
 
   const criticalAlertsCount = alerts.filter(
@@ -49,15 +53,33 @@ export function DossierDetail({
               <div className="flex items-center gap-3 flex-wrap">
                 {/* Insígnia da Marca */}
                 <div className="flex items-center gap-2.5 pr-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-wine-900 via-wine-800 to-foliage-800 flex items-center justify-center shadow-md ring-1 ring-gold-500/30">
-                    <Wine className="text-gold-500 h-5 w-5" />
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-serif font-bold text-lg tracking-wide text-wine-950">RegulaDoc</span>
-                    <span className="text-[10px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-foliage-100 text-foliage-800 uppercase border border-foliage-500/20">
-                      AI
-                    </span>
-                  </div>
+                  {isNx4t ? (
+                    <>
+                      <div className="w-9 h-9 rounded-[10px] bg-[#082652] flex items-center justify-center text-[#71ae29]">
+                        <RegulaDocBrandMark className="h-5 w-5" />
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-semibold text-[17px] tracking-[-0.02em] text-[#1c293a] dark:text-[#e5edf7]">
+                          RegulaDoc
+                        </span>
+                        <span className="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded-[5px] border border-[#d7e8d9] dark:border-[#71ae29]/45 text-[#082652] dark:text-[#a1d16b] uppercase">
+                          AI
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-wine-900 via-wine-800 to-foliage-800 flex items-center justify-center shadow-md ring-1 ring-gold-500/30">
+                        <Wine className="text-gold-500 h-5 w-5" />
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-serif font-bold text-lg tracking-wide text-wine-950">RegulaDoc</span>
+                        <span className="text-[10px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-foliage-100 text-foliage-800 uppercase border border-foliage-500/20">
+                          AI
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 <div className="h-6 w-px bg-parchment-300/80 hidden sm:block"></div>
